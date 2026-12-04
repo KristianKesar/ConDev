@@ -1,6 +1,8 @@
-# Producer-Consumer
+# Lab Six: Producer-Consumer
 
 Go version of the C++ `prod-con` lab. The C++ `SafeBuffer.h` and `Event.h` were empty, and `main.cpp` did not compile (it referred to `Barrier.h`, `updateTask`, `aBarrier` and `sharedVariable`, none of which exist).
+
+**GitHub:** https://github.com/KristianKesar/ConDev/tree/main/AllConDevLabs/labSix
 
 - **Licence:** GPL-3.0-or-later (see `LICENSE`)
 - **Authors:** Joseph Kehoe (template), Kristian Kesar (implementation)

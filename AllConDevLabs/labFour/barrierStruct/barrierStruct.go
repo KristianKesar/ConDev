@@ -3,6 +3,7 @@
 // People that have helped me:
 // People I have helped:
 // issue: make the barrier reusable (completed the barrier goes through 4 passes)
+// Modified 04/12/2026: createBarrier returns a pointer (go vet: copying a mutex)
 // license: GPL-3.0
 
 package main
@@ -25,8 +26,8 @@ type barrier struct {
 
 // creates a properly initialized barrier
 // N== number of threads (go Routines)
-func createBarrier(N int) barrier {
-	theBarrier := barrier{
+func createBarrier(N int) *barrier { // returns a pointer so the mutex is never copied
+	theBarrier := &barrier{
 		Chan1: make(chan bool), //channel that counts arriving
 		Chan2: make(chan bool), // channel for the ones leaving
 		total: N,
@@ -41,18 +42,18 @@ func (b *barrier) wait() {
 	b.theLock.Lock()
 	b.count++
 	if b.count == b.total {
-		b.theLock.Unlock()  //unlock so the numbers can enter
+		b.theLock.Unlock()          //unlock so the numbers can enter
 		for _ = range b.total - 1 { //add numbers in decreasing order
 			<-b.Chan1 // put them into channel 1
 		}
 	} else {
 		fmt.Println(b.count) //print the count if the count doesn't equal total
-		b.theLock.Unlock() // unlock the mutex
-		b.Chan1 <- true //make chan1 appear full
+		b.theLock.Unlock()   // unlock the mutex
+		b.Chan1 <- true      //make chan1 appear full
 	}
 	// copy of code block above so that they could leave
 	b.theLock.Lock()
-	b.count-- //decrease counter
+	b.count--         //decrease counter
 	if b.count == 0 { // down to 0
 		b.theLock.Unlock()
 		for _ = range b.total - 1 { // start removing the numbers out so the barrier is empty and ready to be reused
@@ -69,7 +70,7 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int, theBarrier *barrier) bool {
 	for pass := range 4 { //for loop for all the passes/reuses of the barrier
 		var X time.Duration
 		X = time.Duration(rand.IntN(5)) // random time in between printing
-		time.Sleep(X * time.Second) //wait random time amount
+		time.Sleep(X * time.Second)     //wait random time amount
 		fmt.Println("Part A", Num, "pass", pass)
 		//Rendezvous here
 		theBarrier.wait() //wait until it is reusable and ready top run part b
@@ -86,7 +87,7 @@ func main() {
 
 	wg.Add(threadCount)
 	for N := range threadCount {
-		go WorkWithRendezvous(&wg, N, &barrier)
+		go WorkWithRendezvous(&wg, N, barrier)
 	}
 	wg.Wait() //wait here until everyone (5 go routines) is done
 

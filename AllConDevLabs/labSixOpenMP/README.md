@@ -2,6 +2,8 @@
 
 Go versions of the OpenMP examples for this lab. Each `#pragma omp` construct is replaced with goroutines, WaitGroups, channels or atomics. Every folder has its own README listing the bugs fixed in the original C++ template.
 
+**GitHub:** https://github.com/KristianKesar/ConDev/tree/main/AllConDevLabs/labSixOpenMP
+
 - **Licence:** GPL-3.0-or-later (see `LICENSE`)
 - **Authors:** Joseph Kehoe (C++ templates), Kristian Kesar (Go versions)
 - **Requires:** Go 1.24+, standard library only

@@ -2,6 +2,8 @@
 
 Two deadlock-free solutions to the dining philosophers problem, one for each template supplied for this lab.
 
+**GitHub:** https://github.com/KristianKesar/ConDev/tree/main/AllConDevLabs/labFive
+
 - **Licence:** GPL-3.0-or-later (see `LICENSE`)
 - **Authors:** Joseph Kehoe (templates), Kristian Kesar (solutions)
 - **Requires:** Go 1.24+, standard library only

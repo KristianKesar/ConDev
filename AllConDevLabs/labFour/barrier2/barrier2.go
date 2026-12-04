@@ -70,8 +70,8 @@ func main() {
 	var wg sync.WaitGroup
 	wg.Add(totalRoutines)
 	//we will need some of these
-	theChan := make(chan bool) //use channel in place of semaphore
-	theChan2 := make(chan bool) // channel 2 in place for the decrementing
+	theChan := make(chan bool)     //use channel in place of semaphore
+	theChan2 := make(chan bool)    // channel 2 in place for the decrementing
 	for i := range totalRoutines { //create the go Routines here
 		go doStuff(i, &arrived, totalRoutines, &wg, theChan, theChan2) // inports for doStuff changed
 	}
